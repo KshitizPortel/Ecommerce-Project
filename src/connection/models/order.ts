@@ -1,4 +1,4 @@
-import {Table,Model,DataType,Column} from 'Sequelize-typescript'
+import {Table,Model,DataType,Column} from 'sequelize-typescript'
 
 @Table({
     tableName:'order',

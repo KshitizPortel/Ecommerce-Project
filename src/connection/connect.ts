@@ -1,4 +1,4 @@
-import {Sequelize} from 'Sequelize-typescript'
+import {Sequelize} from 'sequelize-typescript'
 import {fileURLToPath} from 'url'
 import path from 'path'
 import User from './models/model.js'
@@ -36,7 +36,7 @@ sequelize.sync({force:false})
 {
     console.log("migrated")
 })
-.catch((err)=>
+.catch((err:Error)=>
 {
     console.log(err)
 })
