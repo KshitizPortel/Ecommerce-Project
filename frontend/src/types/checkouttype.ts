@@ -1,5 +1,4 @@
 
-import type { Product } from "./producttypes"
 
 export enum PaymentMethod
 {

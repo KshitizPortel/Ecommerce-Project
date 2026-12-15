@@ -5,10 +5,8 @@ import { useAppdispatch, useAppselector } from '../../../store/hooks'
 import type orderdetails from '../../../types/checkouttype'
 import { PaymentMethod } from '../../../types/checkouttype'
 import { checkoutdata } from '../../../store/checkoutslice'
-import { useNavigate } from 'react-router-dom'
 import { Status } from '../../../globals/types/types'
 const Checkout = () => {
-    const navigate=useNavigate()
     const dispatch=useAppdispatch()
     const {item}=useAppselector((state)=>state.carts)
     const {khaltiurl,status}=useAppselector((state)=>state.order)

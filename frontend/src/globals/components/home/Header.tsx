@@ -23,7 +23,7 @@ const Header = () => {
         navigate("/login")
         console.log(window.location.pathname)
     }
-    const {item,status}=useAppselector((state)=> state.carts)
+    const {item}=useAppselector((state)=> state.carts)
     console.log(item.length)
   return (
     <div>

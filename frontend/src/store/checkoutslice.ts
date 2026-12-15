@@ -1,4 +1,4 @@
-import { createSlice, current,type PayloadAction } from "@reduxjs/toolkit"
+import { createSlice,type PayloadAction } from "@reduxjs/toolkit"
 import { Status } from "../globals/types/types"
 import type { checkoutdetails, myorderdatadetails, myorderdetails, myorderstatus, orderdataitem, Paymentstatus } from "../types/checkouttype"
 import type orderdetails from "../types/checkouttype"
