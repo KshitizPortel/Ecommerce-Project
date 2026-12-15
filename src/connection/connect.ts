@@ -36,6 +36,10 @@ sequelize.sync({force:false})
 {
     console.log("migrated")
 })
+.catch((err)=>
+{
+    console.log(err)
+})
 
 // Relationships:
 User.hasMany(Product)

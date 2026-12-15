@@ -39,7 +39,7 @@ export  interface checkoutdetails
     myorderdetails:myorderdatadetails[]
 }
 
-enum Paymentstatus
+export enum Paymentstatus
 {
     Paid='paid',
     Unpaid='unpaid'

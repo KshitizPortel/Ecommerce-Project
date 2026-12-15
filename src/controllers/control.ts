@@ -99,5 +99,30 @@ class AuthenticateUser{
             data:response
         })
     }
+
+    public static async deleteuser(req:authenticateuser,res:Response):Promise<void>
+    {
+        const id=req.params.id
+        console.log(id)
+        if(!id)
+        {
+            res.status(404).json(
+                {
+                    "message":"Id not found"
+                }
+            )
+            return
+        }
+        else{
+            await User.destroy({
+                    where:{
+                        id:id
+                    }
+                })
+            res.status(200).json({
+                "message":"user deleted sucessfully"
+            })
+        }
+    }
 }
 export default AuthenticateUser

@@ -1,6 +1,6 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit"
+import { createSlice, current,type PayloadAction } from "@reduxjs/toolkit"
 import { Status } from "../globals/types/types"
-import type { checkoutdetails, myorderdatadetails, myorderdetails, orderdataitem } from "../types/checkouttype"
+import type { checkoutdetails, myorderdatadetails, myorderdetails, myorderstatus, orderdataitem, Paymentstatus } from "../types/checkouttype"
 import type orderdetails from "../types/checkouttype"
 import { APIAuthenticate } from "../http"
 
@@ -31,15 +31,41 @@ const checkoutslice=createSlice({
         setmyorder(state:checkoutdetails,action:PayloadAction<myorderdetails[]>)
         {
             state.orderdata=action.payload
+            
         },
         setmyorderdetails(state:checkoutdetails,action:PayloadAction<myorderdatadetails[]>)
         {
             state.myorderdetails=action.payload
+        },
+        setChangeorderstatus(state:checkoutdetails,action:PayloadAction<{orderid:string,status:myorderstatus}>)
+        {
+            const orderid=action.payload.orderid
+            const status=action.payload.status
+            const updatedorder=state.orderdata.map((data)=>
+            {
+                return data.id==orderid ?{...data,orderstatus:status}:data
+            })
+            state.orderdata=updatedorder
+        },
+        setChangepaymentstatus(state:checkoutdetails,action:PayloadAction<{orderid:string,paymentstatus:Paymentstatus}>)
+        {
+            const {orderid,paymentstatus}=action.payload 
+            const updatedstatus=state.orderdata.map((data)=>
+            {
+                return data.id==orderid ?{...data,
+                    Payment:{
+                        ...data.Payment,
+                        paymentstatus:paymentstatus
+                    }
+                }: data
+            })
+            state.orderdata=updatedstatus
         }
+
     }
 })
 
-export const {setcheckout,setstatus,setkhaltiurl,setmyorder,setmyorderdetails}=checkoutslice.actions
+export const {setcheckout,setstatus,setkhaltiurl,setmyorder,setmyorderdetails,setChangeorderstatus,setChangepaymentstatus}=checkoutslice.actions
 export default checkoutslice.reducer
 
 export function checkoutdata(data:orderdetails)
@@ -82,6 +108,7 @@ export function getorderdetails()
                 dispatch(setstatus(Status.SUCESS))
                 const {data}=response.data
                 dispatch(setmyorder(data))
+                // dispatch(setallmyorders(data))
             }
             else{
                 dispatch(setstatus(Status.ERROR))
@@ -93,7 +120,7 @@ export function getorderdetails()
     }
 }
 
-
+// to render the single component
 export function getmyorderdetails(id:any)
 {
     return async function getmyorderdetailsthunk(dispatch:any)
@@ -116,5 +143,25 @@ export function getmyorderdetails(id:any)
         catch (error) {
             dispatch(setstatus(Status.ERROR))
         }
+    }
+}
+
+// to change the order status
+export function changeorderstatusinfrontend(data:any)
+{
+    return async function changeorderstatusinfrontendthunk(dispatch:any)
+    {
+        const{orderid,status}=data
+        dispatch(setChangeorderstatus({orderid,status}))
+    }
+}
+
+// to change paymentstatus
+export function changepaymentstatusinfrontend(data:any)
+{
+    return async function changepaymentstatusinfrontendthunk(dispatch:any)
+    {
+        const{orderid,paymentstatus}=data
+        dispatch(setChangepaymentstatus({orderid,paymentstatus}))
     }
 }

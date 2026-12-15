@@ -9,6 +9,15 @@ import Cart from './pages/singlepage/Cart.tsx'
 import Checkout from './pages/singlepage/checkout/Checkout.tsx'
 import Myorder from './pages/singlepage/myorders/Myorder.tsx'
 import Myorderdetails from './pages/singlepage/myorders/Myorderdetails.tsx'
+import { io } from 'socket.io-client'
+
+export const socket=io("http://localhost:3000",
+  {
+    auth:{
+      token:localStorage.getItem('token')
+    }
+})
+
 function App()
 {
   return(

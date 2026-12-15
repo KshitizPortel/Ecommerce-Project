@@ -1,8 +1,9 @@
 import Header from "../../../globals/components/home/Header"
 import { useAppdispatch, useAppselector } from "../../../store/hooks"
-import { getorderdetails } from "../../../store/checkoutslice"
+import { changeorderstatusinfrontend, changepaymentstatusinfrontend, getorderdetails } from "../../../store/checkoutslice"
 import { useEffect, useState } from "react"
 import  { myorderstatus } from "../../../types/checkouttype"
+import { socket } from "../../../App"
 
 const Myorder = () => {
 
@@ -13,6 +14,22 @@ const Myorder = () => {
   {
     dispatch(getorderdetails())
   },[])
+
+  useEffect(()=>
+  {
+    socket.on("statusupdated",(data)=>
+    {
+      dispatch(changeorderstatusinfrontend(data))
+    })
+
+    socket.on("paymentstatusupdated",(data)=>
+    {
+      console.log("customer side",data)
+      dispatch(changepaymentstatusinfrontend(data))
+    })
+  },[socket])
+
+
 
   const [orderstatus, Setorderstatus] = useState<myorderstatus>(myorderstatus.All)
   const [inputchange, Setinputchange] = useState<string>('')
@@ -26,6 +43,7 @@ const Myorder = () => {
       
   // })
 
+  console.log()
   const filtereddata=orderdata.filter((data)=>orderstatus==myorderstatus.All||orderstatus==data.orderstatus)
   .filter((mydata)=> mydata.Payment.paymentstatus.toLowerCase().includes(inputchange)||mydata.id.toLowerCase().includes(inputchange)
   ||mydata.orderstatus.toLowerCase().includes(inputchange)||mydata.totalamt.toString().includes(inputchange))

@@ -30,6 +30,7 @@ class Authenticateuser
         // verify token
         const tokendata=jwt.verify(token,process.env.SECRET_KEY  as string,async (err,decoded:any)=>
         {
+            console.log(token)
             if(err)
             {
                 res.status(403).json({

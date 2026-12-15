@@ -36,7 +36,7 @@ class Catergoryclass
     // create
     async addcatergories(req:Request,res:Response):Promise<void>
     {
-        const id=req.params.id
+        // const id=req.params.id
         const {catergoryname}=req.body
 
         if(!catergoryname){

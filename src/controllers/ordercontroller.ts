@@ -171,6 +171,9 @@ class Ordercontroller
             data:data
         })
     }
+
+
+    // get all the order details including the product,order and payment info
     async getorderdetails(req:authenticateuser,res:Response):Promise<void>
     {
         const orderid=req.params.id

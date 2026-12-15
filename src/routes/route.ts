@@ -11,8 +11,13 @@ router.route('/register')
 router.route('/login')
 .post(errorhandler(AuthenticateUser.loginuser))
 
-router.route('/users')
-.get(authmiddleware
-.isAuthenticated,authmiddleware.restrictTo(Role.Admin),errorhandler(AuthenticateUser.fetchusers ))
+router.route('/admin/login')
+.post(errorhandler(AuthenticateUser.loginuser),authmiddleware.isAuthenticated,authmiddleware.restrictTo(Role.Admin),errorhandler(AuthenticateUser.loginuser))
 
+
+router.route('/users')
+.get(authmiddleware.isAuthenticated,authmiddleware.restrictTo(Role.Admin),errorhandler(AuthenticateUser.fetchusers ))
+
+router.route('/users/:id')
+.delete(authmiddleware.isAuthenticated,authmiddleware.restrictTo(Role.Admin),errorhandler(AuthenticateUser.deleteuser))
 export default router
