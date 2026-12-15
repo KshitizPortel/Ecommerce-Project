@@ -17,28 +17,14 @@ const sequelize=new Sequelize({
     password:process.env.DB_PASSWORD || '',
     dialect:'mysql',
     port:Number(process.env.DB_PORT),
+        dialectOptions: {
+        ssl: {
+            minVersion: 'TLSv1.2'
+        }
+    },
     models:[path.join(__dirname,"models")],
     // models:[User,Product]
-})
-
-console.log("MODELS:", sequelize.models)
-sequelize.authenticate()
-.then(()=>
-{
-    console.log("authenticated")
-})
-.catch((err)=>
-{
-    console.log(err)
-})
-sequelize.sync({force:false})
-.then(()=>
-{
-    console.log("migrated")
-})
-.catch((err:Error)=>
-{
-    console.log(err)
+    
 })
 
 // Relationships:
@@ -73,6 +59,22 @@ Order.belongsTo(Payment,{foreignKey:'paymentid'})
 // Order and User:
 User.hasMany(Order,{foreignKey:'userId'})
 Order.belongsTo(User,{foreignKey:'userId'})
+
 export default sequelize
 
-// console.log(process.env.DB_USERNAME)
+export const connectDB=async()=>
+{
+    try
+    {
+        await sequelize.authenticate()
+        console.log("Database authenticated")
+
+        await sequelize.sync({force:false})
+        console.log("Database synchronized")
+
+    } 
+    catch (error) {
+        console.log("Database connection error",error)
+        throw error
+    }
+}

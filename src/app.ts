@@ -2,7 +2,7 @@ import express from 'express'
 import type {Application,Request,Response} from 'express'
 import './init.js'
 
-import sequelize from './connection/connect.js'
+import sequelize, { connectDB } from './connection/connect.js'
 import userroute from './routes/route.js'
 import adminseeder from './adminseeder.js'
 import productroute from './routes/productroute.js'
@@ -30,8 +30,11 @@ app.use("/admin/catergory",catergoryroute)
 app.use("/customer/cart",cartroute)
 app.use("/customer/order",orderroute)
 
+// calling connectDB
+
+await connectDB()
 // calling admin seeder
-adminseeder()
+await adminseeder()
 
 
 const server=app.listen(3000,()=>
