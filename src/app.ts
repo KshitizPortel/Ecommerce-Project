@@ -44,6 +44,12 @@ const server=app.listen(port,()=>
     console.log("Hello from the port 3000")
 })
 
+app.get('/',(req,res)=>
+{
+    res.status(200).json({
+        "message":"Backend is running sucessfully"
+    })
+})
 const io=new Server(server,{
     cors:{
         origin:["http://localhost:5173","http://localhost:5174"]
