@@ -38,7 +38,7 @@ await adminseeder()
 
 
 const port=process.env.PORT || 3000
-const server=app.listen(3000,()=>
+const server=app.listen(port,()=>
 {
     catergoryclass.addcatergory()
     console.log("Hello from the port 3000")
