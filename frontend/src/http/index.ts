@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const API=axios.create({
-    baseURL:"https://ecommerce-project-ryms.onrender.com",
+    baseURL:"https://ecommerce-project-ryms.onrender.com/",
     headers:{
         "Content-Type":'application/json',
         "Accept":"application/json"
@@ -9,7 +9,7 @@ const API=axios.create({
 })
 
 const APIAuthenticate=axios.create({
-    baseURL:"https://ecommerce-project-ryms.onrender.com",
+    baseURL:"https://ecommerce-project-ryms.onrender.com/",
     headers:{
         "Content-Type":'application/json',
         "Accept":"application/json",

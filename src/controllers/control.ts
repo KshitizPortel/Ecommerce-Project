@@ -46,6 +46,12 @@ class AuthenticateUser{
             )
             return
         }
+        console.log("Received email:", req.body.email);
+
+        const users = await User.findAll();
+
+        console.log("Users in database:", users.length);
+        console.log("Users:", users.map(user => user.email));
         const data= await User.findOne({
             where:{ 
                 email:email
