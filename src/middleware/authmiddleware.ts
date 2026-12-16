@@ -20,6 +20,7 @@ class Authenticateuser
     {
         // get token
         const token=req.headers.authorization    // -- getting the token
+        console.log(token)
         if(!token ||token=="undefined")
         {
             res.status(403).json({
