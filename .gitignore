@@ -17,3 +17,7 @@ README.md
 storage/
 # environment variables
 .env
+
+# docker file:
+Dockerfile
+.dockerignore
